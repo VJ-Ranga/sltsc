@@ -3,100 +3,138 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Technological School of Computing (SLTSC) — our new website is coming soon. Contact info@sltsc.lk or our instructor Mr. Yasiru Nirmala Herath.">
+  <meta name="description" content="Technological School of Computing (SLTSC), Sri Lanka — our new website is coming soon. Contact info@sltsc.lk or our instructor Mr. Yasiru Nirmala Herath.">
+  <meta name="theme-color" content="#000b45">
   <title>Technological School of Computing — Coming soon</title>
   <link rel="icon" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
     :root {
+      --deep: #000b45;
       --navy: #001162;
-      --royal: #0b5cc5;
-      --cream: #f8f6f1;
-      --ink: #2b3350;
-      --muted: #5b6480;
-      --rule: #d9dbe3;
+      --sky: #008ff5;
+      --soft: #cfe3ff;
+      --text: #d6def5;
+      --muted: rgba(214,222,245,.72);
+      --line: rgba(255,255,255,.14);
       --wa: #25d366;
       --serif: 'Fraunces', Georgia, serif;
       --sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--cream); line-height: 1.65; -webkit-font-smoothing: antialiased; border-top: 4px solid var(--navy); }
+    html, body { margin: 0; }
+    body { font-family: var(--sans); background: var(--deep); color: #fff; line-height: 1.6; -webkit-font-smoothing: antialiased; }
     img { display: block; max-width: 100%; }
-    a { color: var(--navy); text-decoration: none; }
-    a:hover { color: var(--royal); text-decoration: underline; text-underline-offset: 3px; }
-    :focus-visible { outline: 2px solid var(--royal); outline-offset: 3px; }
+    a { color: #fff; text-decoration: none; }
+    a:hover { color: var(--soft); text-decoration: underline; text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
 
-    .page { min-height: calc(100vh - 4px); min-height: calc(100dvh - 4px); display: flex; flex-direction: column; justify-content: center; width: min(820px, calc(100% - 40px)); margin: 0 auto; padding: 56px 0 40px; text-align: center; }
+    .wrap { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
 
-    .logo img { height: 60px; width: auto; margin: 0 auto; }
+    .screen { position: relative; min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; isolation: isolate; }
 
-    .kicker { margin: 48px 0 0; color: var(--muted); font-size: 12px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; }
+    /* Real lab photo on the right with a short, clean fade */
+    .photo { position: absolute; top: 0; right: 0; bottom: 0; left: 52%; z-index: -1; }
+    .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 35% center; filter: saturate(.85); }
+    .photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--deep) 0%, rgba(0,11,69,.85) 8%, rgba(0,11,69,.3) 22%, rgba(0,11,69,0) 36%); }
 
-    h1 { margin: 14px 0 0; font-family: var(--serif); font-weight: 400; color: var(--navy); font-size: clamp(56px, 9vw, 112px); line-height: 1; letter-spacing: -.02em; }
+    .top { padding: 32px 0 0; }
+    .top img { height: 52px; width: auto; }
 
-    .lead { max-width: 58ch; margin: 24px auto 0; color: var(--muted); font-size: 16px; }
+    .hero { display: flex; align-items: center; padding: 48px 0; }
+    .hero-inner { max-width: 660px; }
+    .kicker { margin: 0; color: var(--soft); font-size: 15px; font-weight: 500; }
+    h1 { margin: 14px 0 0; font-family: var(--serif); font-weight: 500; font-variation-settings: "opsz" 144; font-size: clamp(56px, 7vw, 100px); line-height: .98; white-space: nowrap; letter-spacing: -.03em; text-wrap: balance; }
+    .lead { max-width: 30em; margin: 22px 0 0; color: var(--text); font-size: 18px; line-height: 1.6; text-wrap: balance; }
 
-    .contact { display: grid; grid-template-columns: 1fr 1fr; margin-top: 52px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); text-align: left; }
-    .contact > div { padding: 30px 0; }
-    .contact > div + div { padding-left: 40px; border-left: 1px solid var(--rule); }
-    .contact > div:first-child { padding-right: 40px; }
-    .label { margin: 0 0 12px; color: var(--muted); font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
-    .name { margin: 0; font-family: var(--serif); font-weight: 500; color: var(--navy); font-size: 22px; line-height: 1.3; }
-    .role { margin: 2px 0 14px; color: var(--muted); font-size: 14px; }
-    .lines { list-style: none; margin: 0; padding: 0; font-size: 14.5px; }
-    .lines li { padding: 3px 0; overflow-wrap: anywhere; }
-    .lines span { display: inline-block; min-width: 96px; color: var(--muted); }
-    .big-mail { font-family: var(--serif); font-size: 22px; font-weight: 500; }
+    /* Contact band: two groups */
+    .contact { position: relative; background: var(--deep); border-top: 1px solid var(--line); }
+    .contact .wrap { display: grid; grid-template-columns: 1fr 2fr; align-items: stretch; }
+    .group { padding: 30px 0; }
+    .group + .group { padding-left: 44px; border-left: 1px solid var(--line); }
+    .group:first-child { padding-right: 44px; }
+    .label { margin: 0 0 10px; color: var(--sky); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    .name { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.3; }
+    .role { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+    .inst { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px 32px; }
+    .lines { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 14.5px; }
+    .lines li { overflow-wrap: anywhere; }
+    .lines i { margin-right: 8px; color: var(--sky); }
+    .btn-wa { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px; border: 1px solid rgba(255,255,255,.35); border-radius: 4px; color: #fff; font-weight: 500; font-size: 14.5px; white-space: nowrap; transition: background .2s, border-color .2s; }
+    .btn-wa i { color: var(--wa); font-size: 18px; }
+    .btn-wa:hover { background: rgba(255,255,255,.06); border-color: #fff; text-decoration: none; color: #fff; }
 
-    .foot { margin: 36px 0 0; color: var(--muted); font-size: 12px; }
-
-    .wa-float { position: fixed; left: 20px; bottom: 20px; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--wa); color: #fff; font-size: 26px; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
-    .wa-float:hover { color: #fff; text-decoration: none; }
-
-    @media (max-width: 680px) {
-      .page { padding: 44px 0 96px; }
-      .logo img { height: 50px; }
-      .kicker { margin-top: 36px; font-size: 11px; }
-      .contact { grid-template-columns: 1fr; margin-top: 40px; }
-      .contact > div:first-child { padding-right: 0; }
-      .contact > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+    @media (max-width: 1000px) {
+      .photo { left: 40%; }
+      .contact .wrap { grid-template-columns: 1fr; }
+      .group:first-child { padding-right: 0; }
+      .group + .group { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: calc(100% - 36px); }
+      .screen { display: block; min-height: 0; }
+      .top { padding: 18px 0; }
+      .top img { height: 42px; }
+      .photo { position: static; height: 260px; }
+      .photo::after { background: linear-gradient(0deg, var(--deep) 0%, rgba(0,11,69,0) 35%); }
+      .photo img { object-position: 60% 30%; }
+      .hero { padding: 26px 0 44px; }
+      h1 { white-space: normal; }
+      .kicker { font-size: 14px; }
+      .kicker .loc { display: none; }
+      .lead { font-size: 16.5px; }
+      .group { padding: 24px 0; }
+      .lines { flex-direction: column; }
+      .inst { display: block; }
+      .btn-wa { width: 100%; justify-content: center; margin-top: 20px; }
     }
   </style>
 </head>
 <body>
-  <main class="page">
-    <a class="logo" href="./" aria-label="Technological School of Computing"><img src="assets/tsc-logo.png" alt="Technological School of Computing"></a>
+  <div class="screen">
+    <header class="top">
+      <div class="wrap"><img src="assets/tsc-logo-white.png" alt="Technological School of Computing"></div>
+    </header>
 
-    <p class="kicker">Website under construction</p>
-    <h1>Coming soon</h1>
-    <p class="lead">Our new website is being prepared. For enquiries in the meantime, please contact the academy or our course instructor.</p>
+    <div class="photo"><img src="assets/lab.jpg" alt="Student patching network cables in a server rack"></div>
 
-    <section class="contact" aria-label="Contact details">
-      <div>
-        <p class="label">Academy enquiries</p>
-        <p class="name">Technological School of Computing</p>
-        <p class="role">We reply by email.</p>
-        <a class="big-mail" href="mailto:info@sltsc.lk">info@sltsc.lk</a>
+    <main class="hero">
+      <div class="wrap">
+        <div class="hero-inner">
+          <p class="kicker">Official Cisco Networking Academy<span class="loc"> · Sri Lanka</span></p>
+          <h1>Coming soon.</h1>
+          <p class="lead">Our new website is on the way. In the meantime, get in touch with us directly.</p>
+        </div>
       </div>
-      <div>
-        <p class="label">Course instructor</p>
-        <p class="name">Mr. Yasiru Nirmala Herath</p>
-        <p class="role">Founder &amp; Cisco Certified Instructor</p>
-        <ul class="lines">
-          <li><span>Phone</span><a href="tel:+94718000849">+94 71 800 0849</a></li>
-          <li><span>WhatsApp</span><a href="https://wa.me/94718000849" target="_blank" rel="noopener">+94 71 800 0849</a></li>
-          <li><span>Email</span><a href="mailto:yasirunirmalaherath@gmail.com">yasirunirmalaherath@gmail.com</a></li>
-          <li><span>LinkedIn</span><a href="https://lk.linkedin.com/in/yasirunirmalaherath" target="_blank" rel="noopener">yasirunirmalaherath</a></li>
-        </ul>
+    </main>
+
+    <footer class="contact" aria-label="Contact details">
+      <div class="wrap">
+        <div class="group">
+          <p class="label">Academy</p>
+          <p class="name"><a href="mailto:info@sltsc.lk">info@sltsc.lk</a></p>
+          <p class="role">General enquiries</p>
+        </div>
+        <div class="group">
+          <p class="label">Course instructor</p>
+          <div class="inst">
+            <div>
+              <p class="name">Mr. Yasiru Nirmala Herath</p>
+              <p class="role">Founder &amp; Cisco Certified Instructor</p>
+              <ul class="lines">
+                <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+94718000849">+94 71 800 0849</a></li>
+                <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:yasirunirmalaherath@gmail.com">yasirunirmalaherath@gmail.com</a></li>
+                <li><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><a href="https://lk.linkedin.com/in/yasirunirmalaherath" target="_blank" rel="noopener">LinkedIn</a></li>
+              </ul>
+            </div>
+            <a class="btn-wa" href="https://wa.me/94718000849" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+          </div>
+        </div>
       </div>
-    </section>
-
-    <p class="foot">© 2026 Technological School of Computing, Sri Lanka</p>
-  </main>
-
-  <a href="https://wa.me/94718000849" class="wa-float" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+    </footer>
+  </div>
 </body>
 </html>
