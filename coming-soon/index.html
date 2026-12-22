@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Technological School of Computing (SLTSC) — Official Cisco Networking Academy in Sri Lanka. Live online classes, hands-on Cisco labs and clear pathways into networking and cybersecurity. Admissions for CCNA are open now.">
+  <title>SLTSC — Coming soon</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --navy: #001162;
+      --royal: #0B5CC5;
+      --sky: #008FF5;
+      --pale-sky: #E0F0FC;
+      --cream: #F8F6F1;
+      --white: #ffffff;
+      --green-wa: #25D366;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--cream);
+      color: var(--navy);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 600; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container {
+      display: flex;
+      height: 100vh;
+      min-height: 600px;
+    }
+    .left-col, .right-col {
+      flex: 1;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .left-col {
+      background: url('assets/bg-network.jpg') center/cover no-repeat;
+      position: relative;
+      color: var(--white);
+      padding-inline: clamp(24px, 5vw, 72px);
+    }
+    .left-col::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 17, 98, 0.85);
+    }
+    .left-col .content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 1.5rem;
+    }
+    .logo-white { height: 56px; width: auto; max-width: 100%; margin-bottom: 1rem; }
+    .badge {
+      display: inline-flex;
+      width: auto;
+      padding: 0.4rem 1rem;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 24px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      gap: 8px;
+      align-items: center;
+    }
+    .left-col h1 {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    .left-col p {
+      font-size: 1rem;
+      opacity: 0.95;
+      max-width: 500px;
+      margin-bottom: 1rem;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 24px;
+      padding: 1rem 1.25rem;
+      width: 100%;
+      max-width: 450px;
+      margin: 0.5rem 0 1.5rem;
+      color: var(--white);
+    }
+    .glass-card .info-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.95rem;
+    }
+    .glass-card .info-row i { opacity: 0.9; }
+    .form-wrapper { width: 100%; max-width: 450px; }
+    .form-group {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 0;
+    }
+    .form-group input[type="email"] {
+      flex: 1;
+      padding: 0.9rem 1.2rem;
+      border: none;
+      border-radius: 24px;
+      font-size: 1rem;
+      outline: none;
+      transition: box-shadow 0.3s ease;
+    }
+    .form-group input[type="email"]:focus {
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+    }
+    .btn {
+      padding: 0.9rem 1.8rem;
+      border: none;
+      border-radius: 24px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .btn-primary { background: var(--white); color: var(--navy); }
+    .form-success {
+      padding: 1rem 1.2rem;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.15);
+      text-align: center;
+      font-weight: 500;
+    }
+    .right-col {
+      background-color: var(--cream);
+      align-items: center;
+      justify-content: center;
+    }
+    .students-photo {
+      width: 100%;
+      max-width: 550px;
+      border-radius: 28px;
+      box-shadow: 0 12px 40px rgba(0, 17, 98, 0.18);
+      margin-bottom: 2rem;
+    }
+    .info-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 550px;
+      box-shadow: 0 8px 24px rgba(0, 17, 98, 0.08);
+    }
+    .info-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      color: var(--navy);
+    }
+    .contact-row {
+      display: grid;
+      grid-template-columns: 28px 170px 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--pale-sky);
+    }
+    .contact-row:last-child { border-bottom: none; }
+    .contact-row i {
+      font-size: 1.1rem;
+      color: var(--royal);
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .contact-row a {
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+    .contact-row a:hover {
+      color: var(--sky);
+      text-decoration: underline;
+    }
+    .contact-row .label {
+      font-weight: 500;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+    .contact-row .value {
+      min-width: 0;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .action-row {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .footer-bar {
+      background: #000B45;
+      color: rgba(255, 255, 255, 0.75);
+      text-align: center;
+      padding: 18px;
+      font-size: 13px;
+    }
+    .whatsapp-float { position: fixed; bottom: 24px; right: 24px; width: 56px; height: 56px; background: var(--green-wa); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4); z-index: 100; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .whatsapp-float:hover { transform: scale(1.08); box-shadow: 0 8px 24px rgba(37, 211, 102, 0.5); }
+    .whatsapp-float:focus { outline: 3px solid var(--sky); outline-offset: 2px; }
+    .btn-wa { background: var(--green-wa); color: var(--white); }
+    .btn-email { background: var(--royal); color: var(--white); }
+    @media (max-width: 900px) {
+      .container { flex-direction: column; overflow-y: auto; }
+      .left-col, .right-col { min-height: auto; padding-top: 56px; padding-bottom: 56px; }
+      .left-col h1 { font-size: 2rem; }
+    }
+    @media (max-width: 600px) {
+      body { font-size: 0.95rem; }
+      .left-col h1 { font-size: 1.75rem; }
+      .left-col p { font-size: 0.95rem; }
+      .info-card { padding: 1.5rem; }
+      .contact-row {
+        grid-template-columns: 28px 1fr;
+      }
+      .contact-row .label {
+        grid-column: 2;
+      }
+      .contact-row .value {
+        grid-column: 2;
+        width: 100%;
+      }
+      .form-wrapper { width: 100%; }
+      .form-group {
+        flex-direction: column;
+      }
+      .form-group input[type="email"] {
+        width: 100%;
+      }
+      .btn-primary {
+        width: 100%;
+      }
+      .action-row { flex-direction: column; width: 100%; }
+      .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn, .whatsapp-float { transition: none; transform: none; }
+    }
+    .fade-in { animation: fadeIn 0.8s ease forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-col">
+      <div class="content fade-in">
+        <img src="assets/tsc-logo-white.png" alt="Technological School of Computing logo" class="logo-white">
+        <div class="badge"><i class="fa-solid fa-certificate" aria-hidden="true"></i> Official Cisco Networking Academy</div>
+        <h1>Our new website is coming soon</h1>
+        <p>Live online classes, hands-on Cisco labs and clear pathways into networking and cybersecurity. Admissions for CCNA are open now.</p>
+        <div class="glass-card">
+          <div class="info-row">
+            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+            <span>CCNA 200-301 v2 (New Syllabus) · 8 months · Open intake · Installment options available</span>
+          </div>
+        </div>
+        <div class="form-wrapper">
+          <form id="notify-form">
+            <div class="form-group">
+              <input type="email" id="email" name="email" placeholder="Enter your email address" required aria-label="Email address">
+              <button type="submit" class="btn btn-primary">Get notified</button>
+            </div>
+            <input type="hidden" name="hp" aria-hidden="true">
+            <div id="form-success" class="hidden form-success">Thanks — we'll email you when the site is live.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="right-col">
+      <img src="assets/students.jpg" alt="Students with laptops learning at Technological School of Computing" class="students-photo fade-in">
+      <div class="info-card fade-in">
+        <h2>Talk to us</h2>
+        <div class="contact-row">
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          <span class="label">General enquiries</span>
+          <a href="mailto:info@sltsc.lk" class="value">info@sltsc.lk</a>
+        </div>
+        <div class="contact-row">
+          <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
+          <span class="label">Course instructor</span>
+          <span class="value">Mr. Yasiru Nirmala Herath — Cisco Certified Instructor</span>
+        </div>
+        <div class="contact-row">
+          <i class="fa-solid fa-phone" aria-hidden="true"></i>
+          <span class="label">Phone / WhatsApp</span>
+          <a href="tel:+94718000849" class="value">+94 71 800 0849</a>
+        </div>
+        <div class="contact-row">
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          <span class="label">Email</span>
+          <a href="mailto:yasirunirmalaherath@gmail.com" class="value">yasirunirmalaherath@gmail.com</a>
+        </div>
+        <div class="contact-row">
+          <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+          <span class="label">LinkedIn</span>
+          <a href="https://lk.linkedin.com/in/yasirunirmalaherath" target="_blank" rel="noopener" class="value">linkedin.com/in/yasirunirmalaherath</a>
+        </div>
+        <div class="action-row">
+          <a href="https://wa.me/94718000849?text=Hi%2C%20I%27d%20like%20to%20know%20about%20the%20CCNA%20course" class="btn btn-wa" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp us</a>
+          <a href="mailto:info@sltsc.lk" class="btn btn-email"><i class="fa-solid fa-envelope"></i> Email us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bar fade-in">
+    © 2026 Technological School of Computing · Cisco, CCNA and Cisco Networking Academy are trademarks of Cisco Systems, Inc.
+  </div>
+  <a href="https://wa.me/94718000849?text=Hi%2C%20I%27d%20like%20to%20know%20about%20the%20CCNA%20course" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contact us on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+
+  <script>
+    document.getElementById('notify-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const emailInput = document.getElementById('email');
+      const formSuccess = document.getElementById('form-success');
+      const honeypot = this.querySelector('input[name="hp"]');
+      
+      if (honeypot.value !== '') {
+        return;
+      }
+      
+      const email = emailInput.value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      
+      if (emailRegex.test(email)) {
+        emailInput.classList.add('hidden');
+        this.querySelector('.btn').classList.add('hidden');
+        formSuccess.classList.remove('hidden');
+        emailInput.value = '';
+      } else {
+        emailInput.style.boxShadow = '0 0 0 3px #ff6b6b';
+        setTimeout(() => { emailInput.style.boxShadow = ''; }, 500);
+      }
+    });
+  </script>
+</body>
+</html>
