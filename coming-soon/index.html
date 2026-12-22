@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Technological School of Computing (SLTSC), Sri Lanka — our new website is coming soon. Contact info@sltsc.lk or our instructor Mr. Yasiru Nirmala Herath.">
-  <meta name="theme-color" content="#000b45">
+  <meta name="theme-color" content="#111317">
   <title>Technological School of Computing — Coming soon</title>
   <link rel="icon" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,12 +13,13 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
     :root {
-      --deep: #000b45;
+      --deep: #111317;
+      --band: #17191e;
       --navy: #001162;
       --sky: #008ff5;
-      --soft: #cfe3ff;
-      --text: #d6def5;
-      --muted: rgba(214,222,245,.72);
+      --soft: #9fd0ff;
+      --text: #dfe3ea;
+      --muted: rgba(223,227,234,.66);
       --line: rgba(255,255,255,.14);
       --wa: #25d366;
       --serif: 'Fraunces', Georgia, serif;
@@ -26,7 +27,7 @@
     }
     *, *::before, *::after { box-sizing: border-box; }
     html, body { margin: 0; }
-    body { font-family: var(--sans); background: var(--deep); color: #fff; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    body { font-family: var(--sans); background: var(--deep); border-top: 3px solid var(--sky); color: #fff; line-height: 1.6; -webkit-font-smoothing: antialiased; }
     img { display: block; max-width: 100%; }
     a { color: #fff; text-decoration: none; }
     a:hover { color: var(--soft); text-decoration: underline; text-underline-offset: 3px; }
@@ -34,12 +35,12 @@
 
     .wrap { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
 
-    .screen { position: relative; min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; isolation: isolate; }
+    .screen { position: relative; min-height: calc(100vh - 3px); min-height: calc(100dvh - 3px); background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.4px); background-size: 22px 22px; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; isolation: isolate; }
 
     /* Real lab photo on the right with a short, clean fade */
     .photo { position: absolute; top: 0; right: 0; bottom: 0; left: 52%; z-index: -1; }
     .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 35% center; filter: saturate(.85); }
-    .photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--deep) 0%, rgba(0,11,69,.85) 8%, rgba(0,11,69,.3) 22%, rgba(0,11,69,0) 36%); }
+    .photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--deep) 0%, rgba(17,19,23,.85) 8%, rgba(17,19,23,.3) 22%, rgba(17,19,23,0) 36%); }
 
     .top { padding: 32px 0 0; }
     .top img { height: 52px; width: auto; }
@@ -51,7 +52,7 @@
     .lead { max-width: 30em; margin: 22px 0 0; color: var(--text); font-size: 18px; line-height: 1.6; text-wrap: balance; }
 
     /* Contact band: two groups */
-    .contact { position: relative; background: var(--deep); border-top: 1px solid var(--line); }
+    .contact { position: relative; background: var(--band); border-top: 1px solid var(--line); }
     .contact .wrap { display: grid; grid-template-columns: 1fr 2fr; align-items: stretch; }
     .group { padding: 30px 0; }
     .group + .group { padding-left: 44px; border-left: 1px solid var(--line); }
@@ -79,7 +80,7 @@
       .top { padding: 18px 0; }
       .top img { height: 42px; }
       .photo { position: static; height: 260px; }
-      .photo::after { background: linear-gradient(0deg, var(--deep) 0%, rgba(0,11,69,0) 35%); }
+      .photo::after { background: linear-gradient(0deg, var(--deep) 0%, rgba(17,19,23,0) 35%); }
       .photo img { object-position: 60% 30%; }
       .hero { padding: 26px 0 44px; }
       h1 { white-space: normal; }
