@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Technological School of Computing (SLTSC), Sri Lanka — our new website is coming soon. Contact info@sltsc.lk or our instructor Mr. Yasiru Nirmala Herath.">
-  <meta name="theme-color" content="#111317">
+  <meta name="theme-color" content="#001162">
   <title>Technological School of Computing — Coming soon</title>
   <link rel="icon" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,13 +13,14 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
     :root {
-      --deep: #111317;
-      --band: #17191e;
+      --bg: #f2f5f9;
+      --deep: #000b45;
+      --band: #001162;
       --navy: #001162;
       --sky: #008ff5;
       --soft: #9fd0ff;
       --text: #dfe3ea;
-      --muted: rgba(223,227,234,.66);
+      --muted: rgba(255,255,255,.7);
       --line: rgba(255,255,255,.14);
       --wa: #25d366;
       --serif: 'Fraunces', Georgia, serif;
@@ -27,43 +28,43 @@
     }
     *, *::before, *::after { box-sizing: border-box; }
     html, body { margin: 0; }
-    body { font-family: var(--sans); background: var(--deep); border-top: 3px solid var(--sky); color: #fff; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    body { font-family: var(--sans); background: var(--bg); border-top: 3px solid var(--sky); color: var(--navy); line-height: 1.6; -webkit-font-smoothing: antialiased; }
     img { display: block; max-width: 100%; }
-    a { color: #fff; text-decoration: none; }
-    a:hover { color: var(--soft); text-decoration: underline; text-underline-offset: 3px; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--sky); text-decoration: underline; text-underline-offset: 3px; }
     :focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
 
     .wrap { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
 
-    .screen { position: relative; min-height: calc(100vh - 3px); min-height: calc(100dvh - 3px); background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.4px); background-size: 22px 22px; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; isolation: isolate; }
+    .screen { position: relative; min-height: calc(100vh - 3px); min-height: calc(100dvh - 3px); background-image: radial-gradient(rgba(0,17,98,.09) 1px, transparent 1.4px); background-size: 22px 22px; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; isolation: isolate; }
 
     /* Real lab photo on the right with a short, clean fade */
     .photo { position: absolute; top: 0; right: 0; bottom: 0; left: 52%; z-index: -1; }
     .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 35% center; filter: saturate(.85); }
-    .photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--deep) 0%, rgba(17,19,23,.85) 8%, rgba(17,19,23,.3) 22%, rgba(17,19,23,0) 36%); }
+    .photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg) 0%, rgba(242,245,249,.85) 8%, rgba(242,245,249,.3) 22%, rgba(242,245,249,0) 36%); }
 
     .top { padding: 32px 0 0; }
     .top img { height: 52px; width: auto; }
 
     .hero { display: flex; align-items: center; padding: 48px 0; }
     .hero-inner { max-width: 660px; }
-    .kicker { margin: 0; color: var(--soft); font-size: 15px; font-weight: 500; }
-    h1 { margin: 14px 0 0; font-family: var(--serif); font-weight: 500; font-variation-settings: "opsz" 144; font-size: clamp(56px, 7vw, 100px); line-height: .98; white-space: nowrap; letter-spacing: -.03em; text-wrap: balance; }
-    .lead { max-width: 30em; margin: 22px 0 0; color: var(--text); font-size: 18px; line-height: 1.6; text-wrap: balance; }
+    .kicker { margin: 0; color: #0b5cc5; font-size: 15px; font-weight: 500; }
+    h1 { margin: 14px 0 0; font-family: var(--serif); font-weight: 500; font-variation-settings: "opsz" 144; font-size: clamp(56px, 7vw, 100px); line-height: .98; color: var(--navy); white-space: nowrap; letter-spacing: -.03em; text-wrap: balance; }
+    .lead { max-width: 30em; margin: 22px 0 0; color: #3b4664; font-size: 18px; line-height: 1.6; text-wrap: balance; }
 
     /* Contact band: two groups */
-    .contact { position: relative; background: var(--band); border-top: 1px solid var(--line); }
+    .contact { position: relative; background: var(--band); color: #fff; }
     .contact .wrap { display: grid; grid-template-columns: 1fr 2fr; align-items: stretch; }
     .group { padding: 30px 0; }
     .group + .group { padding-left: 44px; border-left: 1px solid var(--line); }
     .group:first-child { padding-right: 44px; }
-    .label { margin: 0 0 10px; color: var(--sky); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    .label { margin: 0 0 10px; color: #7cc4ff; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
     .name { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.3; }
     .role { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
     .inst { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px 32px; }
     .lines { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 14.5px; }
     .lines li { overflow-wrap: anywhere; }
-    .lines i { margin-right: 8px; color: var(--sky); }
+    .lines i { margin-right: 8px; color: #7cc4ff; }
     .btn-wa { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px; border: 1px solid rgba(255,255,255,.35); border-radius: 4px; color: #fff; font-weight: 500; font-size: 14.5px; white-space: nowrap; transition: background .2s, border-color .2s; }
     .btn-wa i { color: var(--wa); font-size: 18px; }
     .btn-wa:hover { background: rgba(255,255,255,.06); border-color: #fff; text-decoration: none; color: #fff; }
@@ -80,7 +81,7 @@
       .top { padding: 18px 0; }
       .top img { height: 42px; }
       .photo { position: static; height: 260px; }
-      .photo::after { background: linear-gradient(0deg, var(--deep) 0%, rgba(17,19,23,0) 35%); }
+      .photo::after { background: linear-gradient(0deg, var(--bg) 0%, rgba(242,245,249,0) 30%); }
       .photo img { object-position: 60% 30%; }
       .hero { padding: 26px 0 44px; }
       h1 { white-space: normal; }
@@ -97,7 +98,7 @@
 <body>
   <div class="screen">
     <header class="top">
-      <div class="wrap"><img src="assets/tsc-logo-white.png" alt="Technological School of Computing"></div>
+      <div class="wrap"><img src="assets/tsc-logo.png" alt="Technological School of Computing"></div>
     </header>
 
     <div class="photo"><img src="assets/lab.jpg" alt="Student patching network cables in a server rack"></div>
